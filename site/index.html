@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d2b">
+  <meta name="description" content="A live, evidence-led view of the U.S. Treasury curve, its recent change, and the bond price risk behind rate moves.">
+  <title>Treasury Curve Lens — Live U.S. Rates Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="topline"><span>INDEPENDENT RATES RESEARCH</span><span>U.S. TREASURY MARKET</span></div>
+  <header class="site-header wrap">
+    <a class="brand" href="#top" aria-label="Treasury Curve Lens home"><span class="brand-mark">T<span class="mark-slash">/</span>C</span><span class="brand-name">TREASURY<br>CURVE LENS</span></a>
+    <nav aria-label="Primary navigation"><a href="#curve">The curve</a><a href="#signal">The signal</a><a href="#risk">Risk lab</a><a href="#method">Method</a></nav>
+    <span class="header-tag">QUANT FINANCE / LIVE DATA</span>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-main">
+        <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> DAILY TREASURY MONITOR <span class="eyebrow-rule"></span> ISSUE 01</div>
+        <h1 id="hero-title">A clearer read on <em>the curve.</em></h1>
+        <p class="hero-deck">The gap between short and long yields can change for very different reasons. Follow the move, measure the drivers, and stress the bond risk.</p>
+        <a class="primary-link" href="#signal">Explore today’s signal <span aria-hidden="true">↗</span></a>
+      </div>
+      <aside class="hero-note" aria-label="Current market observation">
+        <div class="note-head"><span>THE LATEST READ</span><span class="note-cross">✳</span></div>
+        <p id="hero-insight" class="hero-insight">Waiting for the first Treasury data refresh.</p>
+        <div class="note-bottom"><span id="asof-date">AS OF —</span><span id="data-status">DATA PENDING</span></div>
+      </aside>
+    </section>
+
+    <section class="ticker" aria-label="Latest key rates"><div class="ticker-inner wrap">
+      <div><span class="ticker-label">3-MONTH</span><strong id="rate-3m">—</strong></div>
+      <div><span class="ticker-label">2-YEAR</span><strong id="rate-2y">—</strong></div>
+      <div><span class="ticker-label">10-YEAR</span><strong id="rate-10y">—</strong></div>
+      <div><span class="ticker-label">30-YEAR</span><strong id="rate-30y">—</strong></div>
+      <div class="ticker-stamp">OFFICIAL PAR YIELDS<br>UPDATED WEEKDAYS</div>
+    </div></section>
+
+    <section id="curve" class="section wrap">
+      <div class="section-top"><span class="section-index">01 / THE SHAPE</span><span class="section-rule"></span><span class="section-kicker">CONSTANT MATURITY YIELDS</span></div>
+      <div class="section-heading"><div><h2>Read the whole curve.</h2><p>A slope is useful only alongside the level and the direction of the move.</p></div><div class="legend"><span><i class="legend-dot current"></i>Latest</span><span><i class="legend-dot prior"></i>20 sessions earlier</span></div></div>
+      <div class="chart-shell"><div class="chart-top"><strong>U.S. Treasury par yield curve</strong><span id="curve-date">Awaiting data</span></div><svg id="curve-chart" class="chart curve-chart" role="img" aria-label="Treasury yield curve comparing the latest observation with 20 sessions earlier"></svg><div id="curve-table" class="curve-table" aria-label="Yield curve values"></div></div>
+      <div class="metric-grid">
+        <article class="metric"><span class="metric-label">10Y MINUS 2Y</span><strong id="slope-2s10s">—</strong><span class="metric-unit">basis points</span><p id="slope-2s10s-note">The classic intermediate curve slope.</p></article>
+        <article class="metric"><span class="metric-label">10Y MINUS 3M</span><strong id="slope-3m10y">—</strong><span class="metric-unit">basis points</span><p id="slope-3m10y-note">Compares the long rate with the bill end.</p></article>
+        <article class="metric"><span class="metric-label">20-SESSION CHANGE</span><strong id="slope-change">—</strong><span class="metric-unit">basis points, 2s10s</span><p id="slope-change-note">How the slope moved over roughly one month.</p></article>
+      </div>
+    </section>
+
+    <section id="signal" class="signal-band"><div class="wrap">
+      <div class="section-top light"><span class="section-index">02 / THE SIGNAL</span><span class="section-rule"></span><span class="section-kicker">MEASURE, THEN INTERPRET</span></div>
+      <div class="signal-grid"><div><h2>What changed<br><em>under the surface?</em></h2><p class="signal-deck" id="signal-deck">The analysis will appear after the first successful Treasury data refresh.</p><div class="signal-callout"><span>OUR RULE</span><p id="signal-caution">A curve signal is a description of bond pricing. It is not a recession probability or a promise about future policy.</p></div></div><div class="signal-right"><div class="signal-stat"><span>20-SESSION 2Y MOVE</span><strong id="delta-2y">—</strong><small>basis points</small></div><div class="signal-stat"><span>20-SESSION 10Y MOVE</span><strong id="delta-10y">—</strong><small>basis points</small></div><div class="signal-stat"><span>1-YEAR SLOPE PERCENTILE</span><strong id="slope-percentile">—</strong><small>among available recent sessions</small></div></div></div>
+      <div class="history-block"><div class="chart-top"><strong>2s10s spread / last 252 observations</strong><span id="history-range">Awaiting data</span></div><svg id="history-chart" class="chart history-chart" role="img" aria-label="Historical 10-year minus 2-year Treasury yield spread"></svg><div class="history-axis"><span>PAST</span><span>0 BP = FLAT CURVE</span><span>LATEST</span></div></div>
+      <div class="outlook"><span class="outlook-label">NEXT 12 MONTHS / WATCH LIST</span><div class="outlook-items"><p><b>Front-end-led steepening</b><br>If 2Y yields fall faster than 10Y yields, the slope rises as near-term policy expectations ease. Confirm with policy and inflation data.</p><p><b>Long-end-led steepening</b><br>If 10Y yields rise faster, the same slope can signal higher inflation compensation or term premium. The slope alone cannot separate them.</p><p><b>Risk question</b><br>Even if the curve steepens, a rising 10Y yield can hurt duration-heavy portfolios. Test the price sensitivity below.</p></div></div>
+    </div></section>
+
+    <section id="risk" class="section wrap risk-section">
+      <div class="section-top"><span class="section-index">03 / RISK LAB</span><span class="section-rule"></span><span class="section-kicker">PRICE SENSITIVITY, NOT A TRADE RECOMMENDATION</span></div>
+      <div class="section-heading"><div><h2>Turn yield moves into dollars.</h2><p>Stress an illustrative $10,000 face value 10-year par bond against a parallel yield shock.</p></div></div>
+      <div class="risk-card"><div class="risk-control"><label for="shock">CHANGE IN 10-YEAR YIELD</label><div class="shock-display"><strong id="shock-value">+50</strong><span>basis points</span></div><input id="shock" type="range" min="-150" max="150" step="5" value="50" aria-describedby="risk-assumption"><div class="range-labels"><span>−150 BP</span><span>0 BP</span><span>+150 BP</span></div><p id="risk-assumption">Annual coupon equals the latest 10Y par yield; annual payments and annual compounding. A hypothetical bond, not a market quote.</p></div><div class="risk-result"><span>ESTIMATED PRICE CHANGE</span><strong id="risk-pnl">—</strong><span id="risk-price">Price per $100 face: —</span><div class="risk-minis"><div><small>DV01 / $10K FACE</small><b id="risk-dv01">—</b></div><div><small>MODIFIED DURATION</small><b id="risk-duration">—</b></div></div></div></div>
+      <p class="risk-footnote">The price formula discounts each annual coupon and principal at the shocked yield. It isolates yield risk; it excludes accrued interest, taxes, liquidity, spread, and trading costs.</p>
+    </section>
+
+    <section id="method" class="method-band"><div class="wrap method-grid"><div><span class="section-index">04 / METHODOLOGY</span><h2>Show the work.</h2></div><div><h3>Data</h3><p>Daily Treasury par yield curve rates, sourced from the U.S. Department of the Treasury’s public XML feed. The page shows the latest published observation, not intraday quotes. A scheduled workflow retrieves the current and prior calendar year each weekday at 23:17 UTC.</p><h3>Signals</h3><p>2s10s = 10-year yield − 2-year yield. 3m10y = 10-year yield − 3-month yield. A basis point is 0.01 percentage point. “20 sessions” means 20 available Treasury observations; the percentile ranks the latest 2s10s spread against up to 252 observations including today.</p><h3>Interpretation</h3><p>“Steepening” means the 10Y yield moved more than the 2Y yield; “flattening” means the opposite. “Bull” and “bear” describe falling or rising yields when both ends move together. Treasury par yields are model-derived constant maturity yields, not zero-coupon spot rates. No forward-rate or term-premium estimate is inferred from them.</p><div class="source-links"><a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed" target="_blank" rel="noopener noreferrer">Treasury feed documentation ↗</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener noreferrer">Official rates table ↗</a></div></div></div></section>
+  </main>
+
+  <footer class="footer wrap"><div class="footer-brand">T<span>/</span>C</div><p>Treasury Curve Lens<br><small>A quantitative finance portfolio project.</small></p><p>Data source: U.S. Treasury<br><small id="footer-freshness">Refresh pending</small></p><a href="#top">BACK TO TOP ↑</a></footer>
+  <div id="data-error" class="data-error" role="status" hidden></div>
+</body>
+</html>
