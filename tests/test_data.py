@@ -15,11 +15,13 @@ class TreasuryDataTests(unittest.TestCase):
     def test_year_boundary_deduplicates_and_sorts(self):
         old = [{"date": f"2025-11-{d:02d}", "3m": 4.0, "2y": 4.1, "10y": 4.3, "30y": 4.7} for d in range(1, 31)]
         new = [{"date": f"2026-01-{d:02d}", "3m": 3.9, "2y": 4.0, "10y": 4.4, "30y": 4.8} for d in range(1, 21)]
-        with patch("scripts.update_data.fetch_year", side_effect=[old, new]):
+        real = [{"date": "2026-01-20", "r10": 2.1}, {"date": "2030-01-01", "r10": 2.0}]
+        with patch("scripts.update_data.fetch_year", side_effect=[[], old, new]), patch("scripts.update_data.fetch_real_year", side_effect=[[], [], real]):
             data = build_dataset(2026)
         self.assertEqual(data["observation_count"], 50)
         self.assertEqual(data["rows"][0]["date"], "2025-11-01")
         self.assertEqual(data["rows"][-1]["date"], "2026-01-20")
+        self.assertEqual(data["rows"][-1]["r10"], 2.1)
 
 
 if __name__ == "__main__":
